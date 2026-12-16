@@ -1,4 +1,4 @@
-const ISLAND_CACHE="word-island-207c872df27d40a1";
+const ISLAND_CACHE="word-island-2801b6970afc4f4d";
 const ISLAND_BUNDLES=["./media-a1846ad1b4797b94.json","./media-b71be312f662298e.json","./media-ce27d3a0b44e66d0.json","./media-d28fe93eac02cf1e.json","./media-72238d4d4c322009.json","./media-75a98543a15b230d.json","./media-d37b4ce5aca08303.json","./media-3f5c73fdf9a0e3b0.json","./media-2b3a7b6695ea5dd3.json","./media-a0a708c1d834596a.json","./media-754afc428945ad5f.json","./media-079786115ec3b915.json","./media-6f00e12c30da4a49.json","./media-0c9987b2ed40241a.json","./media-d89d9393bf80fcdd.json","./media-470f87f887623524.json","./media-f0c7b6c174a5c519.json","./media-99ffa82b03980bd9.json","./media-ec8641fa8ec65ead.json","./media-dc9b12039f7be97d.json","./media-5ce0d163a926337f.json","./media-dc65b5c57cc25896.json","./media-3227a8e7ce571721.json","./media-b87df745f738eb6b.json","./media-1389afcef063714e.json","./media-77dcaf5c28aa2afe.json"],ISLAND_MEDIA_COUNT=1388;
 const ISLAND_PREVIEW="./starter-235afcd028cbbb24.json";
 /* A release installs only its shell. The already playable page populates the
