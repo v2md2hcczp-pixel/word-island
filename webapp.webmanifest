@@ -1,0 +1,16 @@
+{
+  "name": "方块单词岛",
+  "short_name": "方块单词岛",
+  "description": "听一听，拼一拼，写下单词，装饰你的方块广场。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "zh-CN",
+  "background_color": "#71ccff",
+  "theme_color": "#71ccff",
+  "icons": [
+    {"src":"./icon-192.png", "sizes":"192x192", "type":"image/png"},
+    {"src":"./icon-512.png", "sizes":"512x512", "type":"image/png"}
+  ]
+}
