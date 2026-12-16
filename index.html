@@ -875,6 +875,25 @@ dialog.town[open]{width:min(calc(var(--play-width) - 14px),1560px);height:calc(1
   #garden-use{font-size:14px;padding-inline:10px}
 }
 
+/* Keep the timer clear of the camera, map and construction tools. */
+#town-clock{background:#28554a;color:#fff9d1;border:2px solid #573617;border-radius:7px;padding:4px 8px;font:800 18px/1.1 ui-monospace,monospace;letter-spacing:0;box-shadow:inset 0 -3px #163e36}
+#town-clock.short{background:#b04421;box-shadow:inset 0 -3px #8c2c15;color:white}
+.town-break .panel-body{text-align:center}
+.town-break .break-art{color:#6c4323;font-size:60px;margin:6px auto}
+.town-break h3{text-align:center;font-size:24px;background:none;margin:0 0 6px}
+.town-break p{font-size:16px;line-height:1.65}
+.town-break p b{color:#3a6716;white-space:nowrap}
+@media(max-width:620px){
+ .town .panel-head h2{flex-direction:column;gap:3px;white-space:nowrap;font-size:14px}
+ .town .panel-head h2 .icon{display:none}
+ #town-clock{font-size:15px;padding:2px 6px}
+}
+@media(max-height:420px){
+ .town-break .break-art{display:none}
+ .town-break .panel-body{padding:10px}
+ .town-break .row{margin-top:9px}
+}
+
 /* Keep every destination within a single tap of the spelling board. */
 .btn[data-do=aquarium],.panel-head .hub[data-do=aquarium]{
   color:#093d5d;background:#a8ecff;box-shadow:inset 0 4px #e0ffff,inset 0 -5px #49bde7,0 4px #257dac,0 6px #352416}
@@ -1153,7 +1172,7 @@ dialog.gifts{background:linear-gradient(#ffd279,#fff1c1 38%,#ffe6a8)}
   <dialog id="popup" aria-labelledby="dialog-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const ISLAND_CACHE="word-island-67aa5761baee51c2";
+const ISLAND_CACHE="word-island-429375a397824f57";
 const ISLAND_BUNDLES=["./kid-2aea91240280e028.json","./kid-d1a8208330cd4e97.json","./media-a1846ad1b4797b94.json","./media-b71be312f662298e.json","./media-ce27d3a0b44e66d0.json","./media-d28fe93eac02cf1e.json","./media-72238d4d4c322009.json","./media-75a98543a15b230d.json","./media-d37b4ce5aca08303.json","./media-3f5c73fdf9a0e3b0.json","./media-2b3a7b6695ea5dd3.json","./media-a0a708c1d834596a.json","./media-754afc428945ad5f.json","./media-079786115ec3b915.json","./media-6f00e12c30da4a49.json","./media-0c9987b2ed40241a.json","./media-d89d9393bf80fcdd.json","./media-470f87f887623524.json","./media-f0c7b6c174a5c519.json","./media-99ffa82b03980bd9.json","./media-ec8641fa8ec65ead.json","./media-dc9b12039f7be97d.json","./media-5ce0d163a926337f.json","./media-dc65b5c57cc25896.json","./media-3227a8e7ce571721.json","./media-b87df745f738eb6b.json","./media-1389afcef063714e.json","./media-77dcaf5c28aa2afe.json","./kid-144ba2108b91a156.json","./kid-cd3fc507bdb6facf.json","./kid-73b2c35d7166aba3.json","./kid-68206d92245c375e.json","./kid-84862bd01cd7bcb2.json","./kid-c7a433aaea5e13fb.json","./kid-7636c22c4e0639b5.json","./kid-f6f452e7619bca4d.json","./kid-19476fa47aa96287.json","./kid-2731502cd4677ed1.json"],ISLAND_MEDIA_COUNT=2596;
 const ISLAND_SPEECH=["./speech-87f0431697dfba25.bin","./speech-7604878b3b10f247.bin","./speech-2b848c2476522ac4.bin","./speech-5b6d111bdecb3194.bin","./speech-9c49335c6e161c10.bin","./speech-ddd11d9766a24d07.bin","./speech-a9bb861bb3ac8790.bin","./speech-733162b47bedeceb.bin","./speech-767214cb6eef93ca.bin","./speech-f4e56279a6919625.bin","./speech-fed2922436f5471f.bin","./speech-e2deb4473457e707.bin","./speech-bbea647e0a2949b2.bin","./speech-1f2ad41f86b065f1.bin","./speech-72a2a4fdea597357.bin","./speech-341831faffac2043.bin","./speech-2c1aab362d841134.bin","./speech-9d7e78398db20757.bin","./speech-cc9a89e520367ec7.bin","./speech-a9fb490e689befb3.bin","./speech-bb7fe5d96ee07cda.bin","./speech-0a66050342845e82.bin","./speech-b16c47af5aaa48a6.bin","./speech-ae5b3a534ede0863.bin","./speech-7a2239109356f6af.bin","./speech-28ece901b8e3c6c3.bin","./speech-2511c5230c1a0dfa.bin","./speech-24402b4171d77a44.bin","./speech-b7d1e2186e7a7e89.bin","./speech-73124f326a5f02f4.bin","./speech-9091f98e9b6fd434.bin","./speech-b8c326e5120671da.bin","./speech-ed7504723de01665.bin","./speech-10e585ce72bb2000.bin","./speech-ba70a4c017ffdf38.bin","./speech-164c8f7d5a795e6e.bin","./speech-ad60c425e42ccdee.bin","./speech-6c1daf94dfc1ce8e.bin","./speech-6ea351ec4075ff1b.bin","./speech-1ed624f0227e92a6.bin","./speech-9fedecb85645ca26.bin","./speech-961559367d4a5a0d.bin","./speech-d305a09eeca9e810.bin","./speech-7951d19e9507c173.bin","./speech-7e49cafc30a0da51.bin","./speech-e01a5eb0d7954593.bin","./speech-3dc06ab48af438e2.bin","./speech-a73d50f5135e0674.bin","./speech-17524bd28a561086.bin","./speech-16489fdb171e2900.bin","./speech-3676e3df678a579c.bin","./speech-925a6267c74e68b1.bin","./speech-5fc8d1456fe1ce4f.bin","./speech-5b30d6b304a7dfb7.bin","./speech-77f6cf4f042f8285.bin","./speech-871795263a750bc6.bin","./speech-09098c860cf0e105.bin","./speech-0931776019b4fec1.bin","./speech-e9d7198433be68c0.bin","./speech-eab31c1b0a3f7aa8.bin","./speech-27887efa0771d88b.bin","./speech-9fe4bf1c4bee3760.bin","./speech-8bacf02a4b6fad64.bin","./speech-1c5433630e9e4bc2.bin","./speech-2b89b9f51b848d57.bin","./speech-cce8c29cc8849871.bin","./speech-e10b1b5f24e281e9.bin","./speech-d42a3b56c09ebf26.bin","./speech-171076bc404a98af.bin","./speech-9dbcd95089c93958.bin","./speech-e2d7f4f238d6b1c4.bin","./speech-67de66a20ca40020.bin","./speech-2538f266b156e04c.bin","./speech-2e255b5fa103a2d2.bin","./speech-b04620d665de386a.bin"],ISLAND_ART=["./media-6f00e12c30da4a49.json","./media-0c9987b2ed40241a.json","./media-d89d9393bf80fcdd.json","./media-470f87f887623524.json","./media-f0c7b6c174a5c519.json","./media-99ffa82b03980bd9.json","./media-ec8641fa8ec65ead.json","./media-dc9b12039f7be97d.json","./media-5ce0d163a926337f.json","./media-dc65b5c57cc25896.json","./media-3227a8e7ce571721.json","./media-b87df745f738eb6b.json","./media-1389afcef063714e.json","./media-77dcaf5c28aa2afe.json"];
 const ISLAND_PREVIEW="./starter-235afcd028cbbb24.json";
@@ -9014,7 +9033,7 @@ window.createPlazaLife=function({stage,renderer,inventory,speech,view,ground,hel
 
 // The grid stores the left/back corner and the construction order of each
 // piece. Recomputing support heights lets pieces settle after a removal.
-window.createTown=function({inventory,save,openPanel,btn,icon,name,free,sound,speech}){
+window.createTown=function({inventory,save,playClock,openPanel,btn,icon,name,free,sound,speech}){
   const $=s=>document.querySelector(s);
   const {places}=inventory,N=45,R=N/2,edge=(N+1)/2,capacity=3600;
   const minZoom=.28,maxZoom=5;
@@ -9811,6 +9830,7 @@ window.createTown=function({inventory,save,openPanel,btn,icon,name,free,sound,sp
     else if(!done.moved)tap(done.hit);
   }
   function dispose(){
+    playClock.leave();
     if(!renderer)return;
     if(drag?.moving)restore(drag.before);
     drag=null;pointers.clear();clearTimeout(tipTimer);
@@ -9820,9 +9840,10 @@ window.createTown=function({inventory,save,openPanel,btn,icon,name,free,sound,sp
     renderer.destroy();renderer=null;stage=null;
   }
   function plaza(key=0){
+    if(!playClock.allowed())return;
     const cameras=tool('left','↶','aria-label="向左转动视角"')+tool('right','↷','aria-label="向右转动视角"')+
       tool('zoom','＋','aria-label="拉近"')+tool('out','−','aria-label="拉远"')+tool('overview','全景','aria-label="查看整座广场"')+tool('home','复位','aria-label="恢复初始视角"');
-    openPanel(icon('grass')+'我的广场',
+    openPanel(icon('grass')+'<span class="town-title">我的广场</span><span id="town-clock" role="timer" aria-label="广场剩余时间">8:00</span>',
       '<div id="garden"><canvas aria-label="三维积木广场"></canvas><div id="kid-bubble" role="status" hidden><b lang="en"></b><span></span></div>'+mapMarkup()+tool('roam','停一停','id="garden-roam"')+tool('use','','id="garden-use" hidden')+'<span id="garden-tip"  role="status"></span><div class="camera-tools">'+cameras+'</div></div>'+
       '<div id="garden-tools"></div>','town');
     const panel=$('#popup');
@@ -9859,12 +9880,14 @@ window.createTown=function({inventory,save,openPanel,btn,icon,name,free,sound,sp
     observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)});
     observer.observe(stage);
     select(key);
+    playClock.enter();
     if(!key&&inventory.kid&&!overview&&inventory.kidVoice!==false){
       const k=inventory.kid,[u,v]=renderer.project(k.x,ground(k.x,k.z)+1.5,k.z);
       if(u>0&&v>0&&u<stage.clientWidth&&v<stage.clientHeight)life.speak();
     }
   }
   function place(id){
+    if(!playClock.allowed())return;
     if(!free(id)){
       const item=places.find(p=>p.id===id);
       if(item)plaza(item.key);
@@ -11270,7 +11293,7 @@ window.createHalls=function({state,inventory,save,openPanel,icon,btn,sound,speec
 'use strict';
 // A clear owns exactly one decoration. Its receipt lives with the round, so
 // reopening the chest or reloading the page never rolls or credits it again.
-window.createTreasury = function({state,save,openPanel,btn,icon,asset,levels,sound,speech}){
+window.createTreasury = function({state,save,playClock,openPanel,btn,icon,asset,levels,sound,speech}){
   const $=selector=>document.querySelector(selector);
   const decorNames=[
     '烤面包机 果汁机 小烤炉 薄荷冰箱 炖汤锅 蓝水壶 华夫饼 金黄薯条 芝士披萨 焦糖布丁 苹果派 爆米花',
@@ -11322,7 +11345,7 @@ window.createTreasury = function({state,save,openPanel,btn,icon,asset,levels,sou
     const id=r.drop;
     openPanel(icon('chest')+levels[r.level].name+' · 通关宝箱',
       '<div class="unwrapping '+(fresh?'fresh':'')+'">'+icon('chest')+'<div class="rays"></div>'+image(id)+'</div>'+
-      '<h3>'+name(id)+'</h3><p class="note">已放入收藏室 · 拥有 '+counts[id]+' 件</p>'+
+      '<h3>'+name(id)+'</h3><p class="note">'+(playClock.reopened(r)?'广场已开放 8 分钟':'已放入收藏室')+' · 拥有 '+counts[id]+' 件</p>'+
       halls.extra()+'<div class="row">'+btn('collection','收藏室','chest')+btn('place',free(id)?'放到广场':'去广场看','grass',true,'data-val="'+id+'"')+'</div>'+
       '<button class="skip-loot" data-do="results">看成绩 '+icon('arrow')+'</button>','loot');
     if(fresh)sound([523,659,784,1046,1318,1568]);
@@ -11350,7 +11373,7 @@ window.createTreasury = function({state,save,openPanel,btn,icon,asset,levels,sou
       (cards?'<div class="shelves">'+cards+'</div>':'<div class="vault-empty">'+icon('chest')+'<button data-do="'+(pool()?'shelf':'levels')+'" data-val="pool">'+(pool()?'看看本关奖池':'去闯关')+' '+icon('arrow')+'</button></div>')+
       pager+'<div class="row destinations">'+btn('album','图鉴','book')+btn('plaza','广场','grass')+btn('aquarium','水族馆','aquarium')+btn('museum','博物馆','museum')+'</div>', 'vault');
   }
-  const city=window.createTown({inventory,save,openPanel,btn,icon,name,free,sound,speech});
+  const city=window.createTown({inventory,save,playClock,openPanel,btn,icon,name,free,sound,speech});
   function action(act,val,el){
     switch(act){
       case 'shelf':collection(val);break;
@@ -13124,6 +13147,7 @@ function pick(tile){
   const r=state.round;r.won=true;
   state.gems++;state.collected[w]=(state.collected[w]||0)+1;
   if(!r.missed.includes(w))delete state.review[w];
+  playClock.word(r);
   if(r.pos===r.queue.length-1&&levels[r.level]) { state.cleared[r.level]=true; room.award(); }
   save();hud();
   $('#game').classList.add('won');
@@ -13493,7 +13517,82 @@ function kidWord(recent,animal,scene=[]){
   const word=options[Math.floor(Math.random()*options.length)];
   return {word,spelling:display(word),meaning:pool.meanings.get(word)};
 }
-const room=window.createTreasury({state,save,openPanel,btn,icon,asset,levels,sound,
+// The plaza owns a separate allowance so a stale lesson save cannot reset it.
+function createPlayClock(){
+  const key='word-island-plaza-time-v1',limit=8*60*1000;
+  let remaining=limit,cycle=1,running=false,stamp=null,timer;
+  function sync(){
+    try{
+      const data=JSON.parse(localStorage.getItem(key));
+      if(!Number.isSafeInteger(data?.cycle)||data.cycle<cycle||!Number.isFinite(data.left))return;
+      remaining=Math.max(0,Math.min(data.cycle===cycle?remaining:limit,data.left));
+      cycle=data.cycle;
+    }catch{}
+  }
+  function store(){
+    try{localStorage.setItem(key,JSON.stringify({cycle,left:Math.floor(remaining)}))}catch{}
+  }
+  function charge(){
+    clearTimeout(timer);
+    if(stamp===null)return;
+    const now=performance.now();
+    remaining=Math.max(0,remaining-Math.max(0,now-stamp));
+    stamp=null;sync();store();
+  }
+  function gate(){
+    const r=state.round;
+    const active=levels[r.level]&&r.plazaCycle===cycle&&!r.drop;
+    const level=levels[r.level]?r.level:themes;
+    const label=active?'继续闯关':levels[r.level]&&r.pos>0&&!r.drop?'从第 1 题开始':'去闯关';
+    openPanel(icon('grass')+'我的广场',
+      '<div class="break-art">'+icon('book')+'</div><h3>8 分钟到啦！</h3>'+
+      '<p>广场里的布置已保留。<br>完整拼完一个单词小关，就能再玩 <b>8 分钟</b>。</p>'+
+      '<div class="row">'+btn('levels','自己选关','flag')+
+      (active?btn('close',label,'arrow',true):btn('start',label,'arrow',true,'data-val="'+level+'"'))+'</div>',
+      'town-break');
+  }
+  function allowed(){
+    sync();
+    if(remaining>=1)return true;
+    gate();return false;
+  }
+  function tick(){
+    charge();
+    if(!running||document.hidden)return;
+    if(!allowed())return;
+    stamp=performance.now();
+    const seconds=Math.ceil(remaining/1000),clock=$('#town-clock');
+    clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    clock.classList.toggle('short',seconds<=60);
+    timer=setTimeout(tick,Math.ceil(remaining-(seconds-1)*1000));
+  }
+  function pause(){charge()}
+  function resume(){if(running&&stamp===null&&!document.hidden)tick()}
+  document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+  window.addEventListener('pagehide',pause);
+  window.addEventListener('pageshow',resume);
+  window.addEventListener('storage',e=>{
+    if(e.key!==key)return;
+    sync();
+    if(running&&remaining<1&&!document.hidden)tick();
+  });
+  return {
+    allowed,
+    enter(){running=true;resume()},
+    leave(){running=false;pause()},
+    word(r){
+      sync();
+      if(remaining>=1||!levels[r.level]||r.drop)return;
+      if(r.pos===0)r.plazaCycle=cycle;
+      if(r.pos!==r.queue.length-1||r.plazaCycle!==cycle)return;
+      remaining=limit;cycle++;store();
+      r.plazaOpened=cycle;
+    },
+    reopened(r){sync();return r.plazaOpened===cycle&&remaining===limit}
+  };
+}
+const playClock=createPlayClock();
+const room=window.createTreasury({state,save,playClock,openPanel,btn,icon,asset,levels,sound,
   speech:{choose:kidWord,say:(word,el)=>say(word,el,true),
     exhibit:(item,el)=>say(item.en,el,true,item.id),stop:stopSound}});
 if (state.round.won && state.round.pos+1===state.round.queue.length && levels[state.round.level]&&!state.round.drop){room.award();save()}
