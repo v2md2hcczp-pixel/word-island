@@ -1073,6 +1073,60 @@ dialog.gifts{background:linear-gradient(#ffd279,#fff1c1 38%,#ffe6a8)}
  .hall-stock .prize{font-size:11px}
 }
 .hall-stock .shelves{max-height:52vh;max-height:52dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:3px}.hall-stock .prize{touch-action:pan-y}
+
+#guard{pointer-events:auto;position:absolute;left:0;height:var(--hud);min-height:0;min-width:0;padding:0 .55em;font-size:clamp(14px,2.4vmin,23px);background:#ffcf48;box-shadow:inset 0 4px #fff69d,inset 0 -5px #e89529,0 4px #542d24}
+#game header h1{visibility:hidden}
+@media(min-width:1250px){#game header h1{visibility:visible}#guard{left:19vw}}
+@media(max-height:480px) and (orientation:landscape){#guard{font-size:13px;height:34px}#guard svg{width:18px}}
+.guard-panel .panel-body{display:grid;gap:16px;text-align:center;font-size:clamp(14px,3.7vw,18px)}
+.guard-panel .boost{background:#ffe69c;border:2px solid #d38328;padding:10px 2px;color:#883917;border-radius:6px}
+.guard-panel .row{margin-top:0;flex-wrap:wrap;gap:12px}
+.guard-panel .btn{font-size:inherit;padding-inline:.65em}
+#siege,#game.fighting :is(header,.mission,#actions),#game.fighting:before,#game.fighting:after{display:none}
+#game.fighting{
+ --arena:calc(45 * var(--u));--deck:var(--play-width);--center:calc(var(--play-left) + var(--deck)/2);
+ background:repeating-linear-gradient(#ffffff04 0 3px,transparent 3px 6px),linear-gradient(#101d38,#253756 70%,#18233d)
+}
+#game.fighting #siege{display:block}
+#frontier{position:absolute;top:var(--top);left:0;width:100%;height:var(--arena);image-rendering:pixelated}
+#fightbar,#readout{position:absolute;display:flex;align-items:center;justify-content:space-between;left:calc(var(--play-left) + 2%);right:calc(var(--play-right) + 2%);color:white;top:calc(var(--top) + var(--u));font-size:clamp(13px,2.3vmin,26px)}
+#fightbar>*{display:flex;align-items:center;background:#142643e8;border:2px solid #0e1932;box-shadow:inset 0 2px #ffffff40,0 2px #fff5;border-radius:7px;height:clamp(35px,5.5vmin,60px);padding:0 .55em}
+#fightbar>div{padding-left:0}
+#hero{height:100%;image-rendering:pixelated}
+#hearts{color:#ff5554;font-size:1.39em;text-shadow:0 2px #7b162b;letter-spacing:1px}
+#matchtime{color:#ffeb86;font:700 1.4em var(--round);font-variant-numeric:tabular-nums}
+#fightbar button{color:white;font-weight:900;font-size:1.2em}
+#rush{position:absolute;left:0;top:calc(var(--top) + var(--arena));width:100%;height:9px;background:#091225;padding-block:2px}
+#rush i{display:block;height:100%;background:#6bf7d7;transform-origin:left}
+#rush.urgent i{background:#ff734f}
+#readout{top:calc(var(--top) + var(--arena) + 10px);height:calc(4*var(--u));left:calc(var(--play-left) + 4%);right:calc(var(--play-right) + 4%);color:#bbdfff}
+#readout b{color:#ffe886}
+#streak.charged{color:#ffdc41}
+#game.fighting .clue{left:var(--center);transform:translateX(-50%);width:var(--deck);top:calc(var(--top) + var(--arena) + 5*var(--u) + 10px);gap:calc(1.4*var(--u))}
+#game.fighting #speak{min-width:0;height:calc(5.8*var(--u));font-size:clamp(15px,min(3.4 * var(--u),5vw),40px);max-width:70%;border:2px solid #583320;box-shadow:inset 0 -4px #ffc571,0 3px #79412b}
+#game.fighting #slots{--space:min(1vw,8px);--cell:min(calc(6.6*var(--u)),calc((var(--deck) - 20px)/var(--n) - var(--space)));height:var(--cell);margin:0}
+#game.fighting #instruction{margin:0;font-size:clamp(12px,min(2.4 * var(--u),4vw),24px);line-height:1.2}
+#game.fighting #assist{position:absolute;right:calc(var(--play-right) + 2%);top:calc(var(--top) + var(--arena) + 5*var(--u) + 10px);min-width:0;min-height:0;height:calc(5*var(--u));font-size:clamp(12px,1.9vmin,18px);padding:0 .4em;gap:1px}
+#game.fighting #field{top:auto;bottom:calc(var(--bottom) + var(--u));height:calc(28*var(--u));width:min(var(--deck),92dvh);left:var(--center);--tile:min(17vw,11.6dvh)}
+#game.fighting #field.dense{--tile:min(17vw,9.4dvh)}
+@media(max-width:460px){#assist .icon{display:none}#fightbar>*{padding-inline:5px}#hearts{letter-spacing:0}#game.fighting #speak.wide-label{font-size:4vw}}
+@media(min-aspect-ratio:6/5){
+ #game.fighting{--arena:calc(100*var(--u));--deck:calc(46vw - var(--play-right));--center:calc(54vw + var(--deck)/2)}
+ #frontier{width:54vw}
+ #fightbar{right:47vw;left:calc(var(--play-left) + 1vw);font-size:clamp(11px,1.8vw,22px)}
+ #fightbar>*{padding-inline:.32em}
+ #readout{left:55vw;right:calc(var(--play-right) + 1vw);top:calc(var(--top) + 3*var(--u));font-size:clamp(11px,1.7vw,20px)}
+ #rush{left:54vw;width:46vw;top:calc(var(--top) + 9*var(--u))}
+ #game.fighting .clue{top:calc(var(--top) + 15*var(--u));gap:calc(3*var(--u))}
+ #game.fighting #speak{height:calc(10*var(--u));font-size:min(2.8vw,5.3dvh);max-width:64%}
+ #game.fighting #speak.wide-label{font-size:min(2.3vw,4.4dvh)}
+ #game.fighting #slots{--cell:min(10dvh,calc((var(--deck) - 10px)/var(--n) - var(--space)));--space:min(.55vw,7px)}
+ #game.fighting #instruction{font-size:clamp(12px,3.5dvh,21px)}
+ #game.fighting #assist{right:calc(var(--play-right) + 1vw);top:calc(var(--top) + 15*var(--u));height:9dvh}
+ #assist .icon{display:none}
+ #game.fighting #field{height:calc(46*var(--u));--tile:min(8.2vw,19dvh);bottom:calc(var(--bottom) + 2*var(--u))}
+ #game.fighting #field.dense{--tile:min(8.2vw,15dvh)}
+}
 </style>
   
   
@@ -1080,6 +1134,8 @@ dialog.gifts{background:linear-gradient(#ffd279,#fff1c1 38%,#ffe6a8)}
   
   
 
+  
+  
   
   
   
@@ -1150,6 +1206,7 @@ dialog.gifts{background:linear-gradient(#ffd279,#fff1c1 38%,#ffe6a8)}
   <main id="game" inert>
     <header>
       <h1><i data-icon="grass"></i><span>方块<em>单词</em>岛</span></h1>
+      <button class="btn" id="guard" data-do="guard">守岛挑战</button>
       <nav aria-label="游戏菜单">
         <button class="gems" data-do="collection" aria-label="收藏室" title="收藏室"><i data-icon="gem"></i><span id="score">0</span></button>
         <button class="tool" data-do="book" aria-label="单词本" title="单词本"><i data-icon="book"></i></button>
@@ -1161,6 +1218,14 @@ dialog.gifts{background:linear-gradient(#ffd279,#fff1c1 38%,#ffe6a8)}
       <div class="meter">
         <div id="progress"></div><span id="step"></span><button class="chest" data-do="treasure" aria-label="查看宝箱"><i data-icon="chest"></i></button>
       </div>
+    </section>
+    <section id="siege" aria-label="三分钟守岛">
+      <canvas id="frontier"></canvas>
+      <div id="fightbar"><div><canvas width="64" height="64" id="hero"></canvas><span id="hearts"></span></div>
+        <strong id="matchtime">3:00</strong><span id="hits"></span><button data-do="pause" aria-label="暂停">Ⅱ</button></div>
+      <div id="rush"><i></i></div>
+      <div id="readout"><span id="streak"></span><b id="seconds"></b><span id="attack"></span></div>
+      <button class="btn" id="assist" data-do="hint"><i data-icon="bulb"></i>提示</button>
     </section>
     <section class="clue" aria-label="听音猜词">
       <button class="bubble" id="speak" data-do="play"><i data-icon="sound"></i><span id="label"></span></button>
@@ -1174,7 +1239,7 @@ dialog.gifts{background:linear-gradient(#ffd279,#fff1c1 38%,#ffe6a8)}
   <dialog id="popup" aria-labelledby="dialog-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const ISLAND_CACHE="word-island-7bdf2d32bd2ecd16";
+const ISLAND_CACHE="word-island-b3df47dc748a08f5";
 const ISLAND_BUNDLES=["./kid-2aea91240280e028.json","./kid-d1a8208330cd4e97.json","./media-a1846ad1b4797b94.json","./media-b71be312f662298e.json","./media-ce27d3a0b44e66d0.json","./media-d28fe93eac02cf1e.json","./media-72238d4d4c322009.json","./media-75a98543a15b230d.json","./media-d37b4ce5aca08303.json","./media-3f5c73fdf9a0e3b0.json","./media-2b3a7b6695ea5dd3.json","./media-a0a708c1d834596a.json","./media-754afc428945ad5f.json","./media-079786115ec3b915.json","./media-6f00e12c30da4a49.json","./media-0c9987b2ed40241a.json","./media-d89d9393bf80fcdd.json","./media-470f87f887623524.json","./media-f0c7b6c174a5c519.json","./media-99ffa82b03980bd9.json","./media-ec8641fa8ec65ead.json","./media-dc9b12039f7be97d.json","./media-5ce0d163a926337f.json","./media-dc65b5c57cc25896.json","./media-3227a8e7ce571721.json","./media-b87df745f738eb6b.json","./media-1389afcef063714e.json","./media-77dcaf5c28aa2afe.json","./kid-144ba2108b91a156.json","./kid-cd3fc507bdb6facf.json","./kid-73b2c35d7166aba3.json","./kid-68206d92245c375e.json","./kid-84862bd01cd7bcb2.json","./kid-c7a433aaea5e13fb.json","./kid-7636c22c4e0639b5.json","./kid-f6f452e7619bca4d.json","./kid-19476fa47aa96287.json","./kid-2731502cd4677ed1.json"],ISLAND_MEDIA_COUNT=2596;
 const ISLAND_SPEECH=["./speech-87f0431697dfba25.bin","./speech-7604878b3b10f247.bin","./speech-2b848c2476522ac4.bin","./speech-5b6d111bdecb3194.bin","./speech-9c49335c6e161c10.bin","./speech-ddd11d9766a24d07.bin","./speech-a9bb861bb3ac8790.bin","./speech-733162b47bedeceb.bin","./speech-767214cb6eef93ca.bin","./speech-f4e56279a6919625.bin","./speech-fed2922436f5471f.bin","./speech-e2deb4473457e707.bin","./speech-bbea647e0a2949b2.bin","./speech-1f2ad41f86b065f1.bin","./speech-72a2a4fdea597357.bin","./speech-341831faffac2043.bin","./speech-2c1aab362d841134.bin","./speech-9d7e78398db20757.bin","./speech-cc9a89e520367ec7.bin","./speech-a9fb490e689befb3.bin","./speech-bb7fe5d96ee07cda.bin","./speech-0a66050342845e82.bin","./speech-b16c47af5aaa48a6.bin","./speech-ae5b3a534ede0863.bin","./speech-7a2239109356f6af.bin","./speech-28ece901b8e3c6c3.bin","./speech-2511c5230c1a0dfa.bin","./speech-24402b4171d77a44.bin","./speech-b7d1e2186e7a7e89.bin","./speech-73124f326a5f02f4.bin","./speech-9091f98e9b6fd434.bin","./speech-b8c326e5120671da.bin","./speech-ed7504723de01665.bin","./speech-10e585ce72bb2000.bin","./speech-ba70a4c017ffdf38.bin","./speech-164c8f7d5a795e6e.bin","./speech-ad60c425e42ccdee.bin","./speech-6c1daf94dfc1ce8e.bin","./speech-6ea351ec4075ff1b.bin","./speech-1ed624f0227e92a6.bin","./speech-9fedecb85645ca26.bin","./speech-961559367d4a5a0d.bin","./speech-d305a09eeca9e810.bin","./speech-7951d19e9507c173.bin","./speech-7e49cafc30a0da51.bin","./speech-e01a5eb0d7954593.bin","./speech-3dc06ab48af438e2.bin","./speech-a73d50f5135e0674.bin","./speech-17524bd28a561086.bin","./speech-16489fdb171e2900.bin","./speech-3676e3df678a579c.bin","./speech-925a6267c74e68b1.bin","./speech-5fc8d1456fe1ce4f.bin","./speech-5b30d6b304a7dfb7.bin","./speech-77f6cf4f042f8285.bin","./speech-871795263a750bc6.bin","./speech-09098c860cf0e105.bin","./speech-0931776019b4fec1.bin","./speech-e9d7198433be68c0.bin","./speech-eab31c1b0a3f7aa8.bin","./speech-27887efa0771d88b.bin","./speech-9fe4bf1c4bee3760.bin","./speech-8bacf02a4b6fad64.bin","./speech-1c5433630e9e4bc2.bin","./speech-2b89b9f51b848d57.bin","./speech-cce8c29cc8849871.bin","./speech-e10b1b5f24e281e9.bin","./speech-d42a3b56c09ebf26.bin","./speech-171076bc404a98af.bin","./speech-9dbcd95089c93958.bin","./speech-e2d7f4f238d6b1c4.bin","./speech-67de66a20ca40020.bin","./speech-2538f266b156e04c.bin","./speech-2e255b5fa103a2d2.bin","./speech-b04620d665de386a.bin"],ISLAND_ART=["./media-6f00e12c30da4a49.json","./media-0c9987b2ed40241a.json","./media-d89d9393bf80fcdd.json","./media-470f87f887623524.json","./media-f0c7b6c174a5c519.json","./media-99ffa82b03980bd9.json","./media-ec8641fa8ec65ead.json","./media-dc9b12039f7be97d.json","./media-5ce0d163a926337f.json","./media-dc65b5c57cc25896.json","./media-3227a8e7ce571721.json","./media-b87df745f738eb6b.json","./media-1389afcef063714e.json","./media-77dcaf5c28aa2afe.json"];
 const ISLAND_PREVIEW="./starter-235afcd028cbbb24.json";
@@ -12801,6 +12866,197 @@ clips:{"eɪ": "dyK6CeuCYKmwEQoskDEB2SPqunGK+CIhikOIgEK7qizZBFKqoSPSkAm3EKuJU0EQ2
 "tʃər": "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",
 "θ": "dIoVUyyKL5KGgTtLwrKAcUgrsi9AkgGgCQAbXBXqGKkoyRyqpLxRkolYu4OpEQsdTZghBJiEw2JKOeALSAGBlspJk5SbGYiZiniUwYApMIqoix8ikqxAsaQ8I/AsEdERiKGPKKSiLGgCmCGR0oQrKgXAGzOgAZPEHYi3OQr5mDEQgKqJpggIvErogCW4WLgrC4fJC7iIpwsaxTpAIp2KwkCmAhqsCpETnyLoIJmCYCjKmhkKI2kg+JBYggGD+SCYpyqJgAGcSCySELkyKMo6ij0gl5WqCighIizOOJCIZpsZc9kKsbcoCoEJ4yl6EIyYARSQCPkQCjgqSZKC0oClmTjpEJP4EQDAiZAhGLLSD0kSops8KTegKxKwHJYJHBumEBCYDErEoCFLmAEQgtxoCimxCNFD8IkZkZKYISltgi8joImIgAsYSxa5M+hJkRkroLkipxGo2iAQK7EvCZtRsByRSCI5M4DdWKAggboK0JdJsowJCVCi4ICIKMhKWZApIfOBG5MAkD8QpolKo8IbQfCRCTomuigIg7MsFNOQTJBMgokijMDSMADxGZEAkDCZqo17kBgtSPSYKosXijiwiZlD4jsD+DiUox0ZiSmSBA4RkLLzGceYCYg6OpTIkpF6LACUKxgo4FC0yUocAoGzogqygx9JG5OJIEGgG9ehkAopSIiC9bk8MQ4YiTKxjjEbmNSIgYo7eimluHiQsClLCACIKPAhOouZMIfQCyuUkyyQpaKobSgaGEmUowmjoY4Uih84swgQAfCyiECaEPGCMqHREfoBgC0wgAw4sjujDwoqcaArOKpSo7k4CyeLMveIiYKwg5DgizHCGoPaEpIQjhlBoEmxM1wIqCwDugYsCbk885g6CZEAQYFTy8E4DCB7o4mKMYeKaYkKI/OJm4loGRGZC4poeLPTGaTBGRyTGnCSwpkoo8SKiZWAiNSSmiuZLDGTtxjYmBQggvEIgCo+PiqBswC2mAlaighJpNEIGAAMOULIGzHjqVG1AJqIOBqYuxuU8ZeJADEPiRkbOIpx0ZgCghyBsRAfJAuSiXmJPiiVoJiWkJkF0Rswk7ChprA+O1mAiiKQp7gww9IKOZgYgeSIALI8XQCigMWkoeEpAYkeSQGRmYKTjHkIocORO7WZGKLUGojAXTqUmDiKIZouWIGZW8QZGhoYm2K1oJC3qCo5gcODobiJfkqRgqkHsQgNEQiQiocKEItFuYg5kahPSLOiEB8oCStrAqCR1JEamKQ8KrO5exACDC6gUIlJkRiacKCIo5KaM/SJCxPaIhCw8IEAME4sGBoDo/KTuBgbaTwqkKCHCADEkbjRIBoHwAKYiYGLNAk9O5eRwGmzizmBMbnKIMWiTSqViUpoTqpzuKGwOhISrCywASGB8E0CkQEqwx4gkZCShZmQjKOSlDAE8AmTiaI/wgkwEJCIpsgpIaQh+BCbFaGoGkoIijyiWoknDDP6OpSggTGpjTizM6Ges7OqdpxAQAsBm/CIlAk50CoYxgiBuJgjCKs9VZPIIcAJcJmgnIKTENCLwQKFiigy+DnGCACKgTuxCYPAEqcHG5AIPKkzitEvgwQQ4Bi4DhABApyDgTiaIoqZ+hQJGdgBCaKJYiiRGXKoGhKxn6qQiZCFiVGQkhAriCABH4EEUA2JsImj4Ms7gQ6IiIFAJCBQJQIaoZn4uZoLmUulkTFhCY8ABgERABtJAqOVkpA5SSqEQcHYqQoAq7q764uQyomaqqqwF1My"}};
 
+// First-person pixel renderer. Depth is normalized from the gate to the player.
+window.islandSiege=function(canvas,portrait){
+  const c=canvas.getContext('2d'),{sin,cos,min,max,round,floor,PI}=Math;
+  let W,H,X,L,land;
+  const rect=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(round(x),round(y),round(w),round(h))};
+  const poly=(color,...p)=>{
+    c.beginPath();c.moveTo(p[0],p[1]);
+    for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
+    c.closePath();c.fillStyle=color;c.fill();
+  };
+  const dark='#182238',cream='#fff7cf';
+  function cube(x,y,w,h,d,front,top,side){
+    poly(side,x+w,y,x+w+d,y-d,x+w+d,y+h-d,x+w,y+h);
+    poly(top,x,y,x+d,y-d,x+w+d,y-d,x+w,y);
+    rect(front,x,y,w,h);
+  }
+  function scout(){
+    const g=portrait.getContext('2d'),parts=[];
+    window.islandKid((x,y,z,w,h,d,color)=>parts.push({x,y,z,w,h,d,color}),{t:.1});
+    for(const q of parts.sort((a,b)=>a.z+a.d/2-b.z-b.d/2)){
+      g.fillStyle=q.color;
+      g.fillRect(round(32+(q.x-q.w/2)*46),round(61-(q.y-1.25)*46),Math.ceil(q.w*46),Math.ceil(q.h*46));
+    }
+  }
+  scout();
+  const width=z=>L*(.16+.84*z);
+  const road=z=>H*(.49+.51*z);
+  const pos=(lane,z)=>[X+lane*width(z)*.54,road(z)];
+  function landscape(){
+    let seed=134;
+    const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+    X=W/2;L=min(W*.59,H*1.03);
+    const sky=c.createLinearGradient(0,0,0,H*.5);
+    sky.addColorStop(0,'#2892ec');sky.addColorStop(.56,'#83e4ff');sky.addColorStop(1,'#fff3af');rect(sky,0,0,W,H);
+    const sun=X+L*.39;
+    for(const v of [50,36,24])rect(v===24?'#fffecd':'#fffabc35',sun-v/2,H*.27-v/2,v,v);
+    for(let i=0;i<13;i++){
+      const x=rand()*W,y=rand()*H*.33;
+      rect('#e4faff',x,y,38,5);rect('#fffeea',x+8,y-5,16,7);rect('#fff',x+16,y-8,12,9);
+    }
+    for(let j=0;j<2;j++)for(let i=0;i<W;i+=7){
+      const v=round((.35+j*.075+.053*sin(i*.034+j)+rand()*.035)*H);
+      rect(j?'#368a97':'#65b3ca',i,v,7,H/2);
+      rect(j?'#65b998':'#a5e2e0',i,v,7,5);
+    }
+    rect('#79b840',0,H*.48,W,H);
+    for(let i=0;i<500;i++){
+      const x=rand()*W,z=rand();
+      rect(i%2?'#ace34c':'#538e39',x,road(z),3+8*z,1+3*z);
+    }
+    for(let i=0;i<15;i++){
+      const a=(i/15)**2,b=((i+1)/15)**2;
+      for(let j=-1;j<=1;j++){
+        const [x,y]=pos(j,a),[u,v]=pos(j,b),e=width(a)*.23,f=width(b)*.23;
+        poly((i+j)%2?'#ce9149':'#e3a859',x-e,y,x+e,y,u+f,v+1,u-f,v+1);
+        for(let k=0;k<4;k++)rect(k%2?'#ffcf76':'#ba7b40',x+(rand()-.5)*e*1.6,y+rand()*(v-y),2+7*a,1+2*a);
+      }
+    }
+    for(const side of [-1,1]){
+      for(let i=0;i<19;i++){
+        const z=i/28,x=X+side*(width(z)*.96+rand()*(X-width(z)*.9)),y=road(z),k=1+z*2;
+        rect('#754338',x-4*k,y-42*k,8*k,42*k);
+        for(let j=0;j<3;j++){
+          const w=(17-j*4)*k;
+          rect('#174d4c',x-w,y-(31+13*j)*k,2*w,16*k);
+          rect('#208054',x-w,y-(33+13*j)*k,w*1.7,12*k);
+          rect('#89c644',x-w,y-(33+13*j)*k,w*1.6,4*k);
+        }
+      }
+      for(let i=0;i<9;i++){
+        const z=i/11,x=X+side*width(z)*.88,y=road(z),k=.4+z*1.4;
+        cube(x-4*k,y-15*k,8*k,15*k,3*k,'#894834','#ffc66c','#5d3430');
+        rect('#f6ad4a',x-4*k,y-14*k,8*k,3*k);
+        if(i%3===1){rect('#ff7021',x-3*k,y-23*k,6*k,8*k);rect('#fff491',x-2*k,y-21*k,4*k,5*k)}
+      }
+      const x=X+side*L*.145,y=H*.49;
+      cube(x-9,y-38,17,38,4,'#716889','#ccc8bf','#413b63');
+      rect('#39334c',x-2,y-29,4,11);
+      rect('#f2ca7d',x-11,y-39,22,4);
+      for(let j=-1;j<=1;j++)rect('#ae9fb1',x+j*8-3,y-44,6,6);
+      rect(dark,x,y-63,2,20);rect('#ff4351',x+2,y-63,14,9);rect('#ffc632',x+3,y-60,4,3);
+    }
+    rect('#52446a',X-L*.11,H*.49-26,L*.22,26);
+    rect('#252041',X-10,H*.49-19,20,19);rect('#b053db',X-7,H*.49-16,14,16);
+    land=document.createElement('canvas');land.width=W;land.height=H;land.getContext('2d').drawImage(canvas,0,0);
+  }
+  function monster(o,t,target){
+    const [x,y]=pos(o.lane,o.z),k=min(H*.018,W*.009)*(.32+o.z*.88);
+    const f=sin(t*7+o.lane*2),bat=o.type===1,crab=o.type===2;
+    c.save();c.translate(round(x),round(y));c.scale(k,k);
+    rect('#37243765',-10,-1,20,2);rect('#37243738',-8,-2,16,4);
+    c.translate(0,bat?-5+sin(t*4)*1.6:-Math.abs(f)*1.3);
+    const [mid,hi,lo]=[['#36608a','#77d6ee','#28344f'],['#954dda','#f4a4fc','#501e88'],['#ed5732','#ffc03a','#9f2540'],['#239f86','#91ee65','#135761']][o.type];
+    for(const d of [-1,1]){
+      c.save();c.scale(d,1);
+      if(bat){
+        const a=f*4;
+        poly(dark,5,-11,12,-15+a,18,-14+a,15,-11+a,14,-5+a,10,-7+a,6,-4);
+        poly(mid,6,-10,12,-14+a,16,-13+a,13,-7+a,10,-9+a,6,-5);
+        rect(hi,11,-14+a,4,1);
+      }else{
+        rect(dark,2,-5,6,5);rect(lo,3,-4,4,3);rect(mid,3,-3+f*d,5,2);
+        if(crab){
+          rect(lo,6,-6,6,2);rect(dark,9,-13+d*f,6,9);rect(mid,10,-11+d*f,4,6);
+          rect(hi,10,-12+d*f,2,3);rect(hi,13,-12+d*f,1,3);
+        }else{
+          rect(dark,7,-11+d*f,5,8);rect(mid,8,-10+d*f,3,6);rect(hi,8,-10+d*f,3,2);
+        }
+      }
+      rect(dark,4,-17,4,6);rect(hi,5,-16,2,4);rect(cream,6,-18,2,3);
+      c.restore();
+    }
+    rect(dark,-8,-14,16,11);cube(-7,-13,14,9,1,mid,hi,lo);
+    rect(hi,-7,-13,2,7);rect(lo,-6,-6,12,2);
+    rect(dark,-6,-10,12,4);rect('#fff268',-5,-9,3,2);rect('#fff268',2,-9,3,2);
+    rect(mid,-6,-11,3,2);rect(mid,3,-11,3,2);rect(cream,-3,-6,1,2);rect(cream,2,-6,1,2);
+    if(!o.type){rect('#39e3f9',-2,-15,4,4);rect(cream,-1,-15,2,2)}
+    if(target){
+      for(let d of [-1,1]){rect(cream,d*11-1,-16,2,5);rect(cream,d*10-2,-16,4,1)}
+      rect(dark,-9,-22,18,3);c.fillStyle='#ff5735';c.fillRect(-8,-21,max(.3,16*o.hp/o.max),1.5);
+    }
+    c.restore();
+  }
+  function draw(s){
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    const size=min(660,max(300,round(246*w/h))),height=round(size*h/w);
+    if(size!==W||height!==H){canvas.width=W=size;canvas.height=H=height;landscape()}
+    const t=s.time,shot=s.shot,p=shot?(t-shot.start)/.47:99;
+    c.save();
+    if(!s.reduced&&t-s.hurt<.23)c.translate(round(sin(t*93)*3),1);
+    c.drawImage(land,0,0);
+    for(const o of [...s.foes].sort((a,b)=>a.z-b.z))monster(o,t,o===s.target);
+    for(const d of [-1,1]){
+      c.save();c.translate(X+d*min(W*.39,L*.89),H+sin(t*4+d)*2);
+      c.scale(-d*H/200,H/200);c.rotate(-.51);
+      if(d===1&&p<1)c.translate(0,-15*sin(PI*p));
+      cube(-17,-24,35,60,6,'#109aec','#39cdff','#225ab2');
+      rect('#ffd331',-17,-22,35,6);rect('#225ab2',-17,-14,35,6);
+      cube(-16,-47,32,23,6,'#ffbd84','#ffe1ac','#b96344');
+      rect('#e78b57',-13,-38,24,3);rect('#ffd09a',8,-42,10,14);c.restore();
+    }
+    if(s.combo>=3||shot?.charged&&p<2){
+      const x=X+min(W*.39,L*.89),y=H-10,k=H/200;
+      c.save();c.translate(x,y);c.scale(k,k);c.rotate(.5);
+      cube(-14,-48,30,52,6,'#162a57','#63f6fd','#0a0e2b');
+      for(let i=0;i<3;i++)rect('#30eaff',-13,-42+i*12,29,5);
+      cube(-11,-50,24,12,4,'#3568c3','#fff','#162a57');rect('#faff7c',-7,-48,16,6);
+      c.restore();
+    }
+    if(shot?.charged&&p<2){
+      c.save();c.shadowBlur=7;c.shadowColor='#00caff';
+      for(const lane of (shot.super?[-1,0,1]:[shot.lane])){
+        const [dx,dy]=pos(lane,lane===shot.lane?shot.z:.42);
+        const sx=shot.super?dx+20:X+min(W*.39,L*.89)-30,sy=shot.super?0:H-30;
+        c.beginPath();c.moveTo(sx,sy);
+        for(let i=1;i<=12;i++){
+          const u=i/12;
+          c.lineTo(sx+(dx-sx)*u+sin(i*19.8+t*48)*6,sy+(dy-18-sy)*u);
+        }
+        c.strokeStyle=shot.super?'#ffb51f':'#07dfff';c.lineWidth=6;c.stroke();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+      }
+      c.restore();
+    }
+    if(shot?.super&&p>=1&&p<3.4){
+      const a=(p-1)/2.4;
+      c.save();c.translate(X,H*.58);c.scale(1,.47);
+      c.strokeStyle='#fffbb1';c.lineWidth=6*(1-a);c.beginPath();c.arc(0,0,W*.7*a,0,2*PI);c.stroke();
+      for(let i=0;i<28;i++){
+        const x=cos(i*7)*W*.55*a,y=sin(i*7)*W*.68*a;
+        rect('#ffd52b',x-2,y-9,4,18);rect('#fffac8',x-5,y-3,10,6);
+      }
+      c.restore();
+    }
+    if(p<1){
+      const [tx,ty]=pos(shot.lane,shot.z),x=X+(tx-X)*p,y=H*.99+(ty-H*.99)*p-35*sin(p*PI),v=(1-.65*p)*min(48,H*.2);
+      const l=v*max(1,shot.word.length*.31);
+      for(let j=1;j<=8;j++)rect('#fff870',x+sin(j*7)*v*.4,y+j*5,4,4);
+      cube(x-l/2,y-v,l,v,v*.21,'#ffe362','#fff9ce','#f88626');
+      c.fillStyle=dark;c.font='bold '+round(v*.48)+'px Quicksand,sans-serif';c.textAlign='center';c.fillText(shot.word,x,y-v*.36,l-2);
+    }else if(p<2.6){
+      const [x,y]=pos(shot.lane,shot.z),a=p-1;
+      for(let j=0;j<24;j++)rect(j%2?'#fff583':'#fff',x+cos(j*9)*a*39,y-12+sin(j*9)*a*36,5-3*a,5-3*a);
+      c.textAlign='center';c.font='900 19px sans-serif';c.lineWidth=4;c.strokeStyle=dark;c.fillStyle='#ffe661';
+      const text='−'+shot.power;c.strokeText(text,x,y-28-a*23);c.fillText(text,x,y-28-a*23);
+    }
+    if(t-s.hurt<.48)rect('#fb393836',0,0,W,H);
+    c.restore();
+  }
+  return draw;
+};
+
 (() => {
 'use strict';
 const $ = sel => document.querySelector(sel);
@@ -12882,9 +13138,9 @@ try {
   const saved=JSON.parse(localStorage.getItem(key));
   if(saved?.round?.queue?.[saved.round.pos] && saved.opts) state=saved;
 } catch{}
-let storageWarned=false;
+let battle=null,storageWarned=false;
 function save(){
-  try{ localStorage.setItem(key, JSON.stringify(state)) }
+  try{ localStorage.setItem(key, JSON.stringify(battle?{...state,round:battle.home}:state)) }
   catch{ if(!storageWarned){storageWarned=true;toast('浏览器未能保存进度，本次仍可继续玩')} }
 }
 const current=()=> state.round.queue[state.round.pos];
@@ -13257,6 +13513,7 @@ function reviewSounds(){
       if(!valid())return;
       const token=soundId;
       $('#instruction').textContent='拼对啦！ +1';
+      if(battle){battle.ready=battle.time+.25;return}
       if(state.opts.advance!==false)setTimeout(()=>{
         if(token===soundId&&valid())next();
       },850);
@@ -13325,6 +13582,7 @@ function guide(){
 }
 function hint(){
   if(state.round.won)return;
+  if(battle)battle.assisted=true;
   needsPractice();guide();say(current());
   clearTimeout(resetMessage);$('#instruction').textContent='点一点发光的字母';
 }
@@ -13346,11 +13604,15 @@ function pick(tile){
   typed='';
   const g=atCursor(),text=tile.dataset.letter;
   if(text!==g.text){
+    if(battle&&++battle.misses===2){
+      battle.assisted=true;battle.combo=Math.max(0,battle.combo-1);paintStats();
+    }
     const match=groups.find(o=>o.text===text&&o.start>=picked);
     readBlock({text,ipa:match?match.ipa:letterSounds[text.toLowerCase()],start:-1,end:-1});
     tile.classList.add('listening');
     setTimeout(()=>tile.classList.remove('listening'),390);
     needsPractice();errors++;
+    if(battle&&battle.misses===2)toast('连击最多减一格，跟着亮光拼');
     tile.classList.remove('wrong');void tile.offsetWidth;tile.classList.add('wrong');
     $('#instruction').append(errors>=2?'  看发光的块':'  再想想');
     if(errors>=2)guide();
@@ -13373,6 +13635,7 @@ function pick(tile){
   if(r.pos===r.queue.length-1&&levels[r.level]) { state.cleared[r.level]=true; room.award(); }
   save();hud();
   $('#game').classList.add('won');
+  if(battle){fire();return}
   const lastSound=soundId;
   $('#actions').replaceChildren();
   revealTimer=setTimeout(()=>showReward(true,lastSound),500);
@@ -13699,12 +13962,169 @@ function more(action,val,el){
   }
 }
 
-popup.addEventListener('cancel',e=>{e.preventDefault();close()});
+// A match owns a temporary exercise. Persistent saves retain the free-play
+// cursor, while earned gems, cleared levels and actual chest receipts persist.
+let paintSiege;
+const shieldIcon='<svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true"><path fill="#ffd953" stroke="#402037" stroke-width="2" d="M2 5L12 1L22 5V16L12 25L2 16Z"/><path fill="#188ddf" d="M5 7L12 4L19 7V15L12 21L5 15Z"/><path fill="white" d="M10 7H14V10H17V13H14V17H10V13H7V10H10Z"/></svg>';
+$('#guard').insertAdjacentHTML('afterbegin',shieldIcon);
+function briefing(){
+  const r=state.round;
+  openPanel(shieldIcon+'三分钟守岛',
+    '<h3>'+levelName(r.level)+'</h3><p>听读音，点字母。拼好就能发射单词方块！<br>越长的词威力越强。坚持 3 分钟，守住爱心并拼完一组词就获胜。</p>'+
+    '<div class="boost">连对 3 词 ⚡ 雷电炮　 ·　 5 词 ★ 星光清场</div>'+
+    '<p>点错一次可以重试，再错连击减一。超时会掉一颗心，拼完一组补一颗。用提示可以继续攻击，本词不加连击。</p>'+
+    '<div class="row">'+btn('levels','换一关','flag')+btn('fight','开始守岛','arrow',true)+'</div>','guard-panel');
+}
+function enemy(lane,z,type){
+  const hp=[5,3,4,6][type];
+  return {lane,z,type,hp,max:hp};
+}
+function beginBattle(){
+  close();
+  const home=state.round;
+  const s=battle={home,time:0,stamp:performance.now(),hurt:-1,hearts:5,combo:0,best:0,count:0,sets:0,kills:0,
+    reduced:reduced.matches,foes:[enemy(-1,.36,1),enemy(0,.61,0),enemy(1,.29,2)]};
+  $('#game').classList.add('fighting');
+  paintSiege??=window.islandSiege($('#frontier'),$('#hero'));
+  newWave();tickBattle();
+}
+function newWave(){
+  const r=battle.home;
+  const batch=levels[r.level]?makeRound(r.level):makeRound(r.level,shuffle(r.queue),r.labels);
+  state.round=batch;
+  battleQuestion();
+}
+function battleQuestion(){
+  const s=battle;
+  render(true);
+  s.assisted=false;s.misses=0;s.review=false;
+  s.power=current().length+groups.length+Number(levels[state.round.level]?.grade||0);
+  s.limit=10+groups.length*1.7+current().length*.65;
+  s.left=s.limit;
+  s.target=s.foes.reduce((a,b)=>a.z>b.z?a:b);
+  s.target.z=Math.max(.49,s.target.z);
+  s.startZ=s.target.z;
+  $('#instruction').textContent='拼出单词，击退怪物！';
+  $('#assist').disabled=false;
+  paintStats();
+}
+function paintStats(){
+  const s=battle;
+  $('#hearts').textContent='♥'.repeat(s.hearts)+'♡'.repeat(5-s.hearts);
+  $('#streak').textContent=(s.combo>=3?'⚡ 雷电炮':'连击')+' '+s.combo+' / 5';
+  $('#streak').classList.toggle('charged',s.combo>=3);
+  $('#hits').textContent='击退 '+s.kills;
+  $('#attack').textContent='威力 '+(s.power*(s.combo>=3?2:1));
+}
+function fire(){
+  const s=battle;
+  s.count++;s.waitStart=s.time;
+  if(!s.assisted)s.combo++;
+  s.best=Math.max(s.best,s.combo);
+  if(state.round.pos===state.round.queue.length-1){
+    s.sets++;s.hearts=Math.min(5,s.hearts+1);
+  }
+  const power=s.power*(s.combo>=3?2:1);
+  s.shot={start:s.time,lane:s.target.lane,z:s.target.z,word:display(current()),power,super:s.combo===5,charged:s.combo>=3};
+  $('#assist').disabled=true;
+  $('#instruction').textContent=s.combo===5?'★ 星光清场！':s.combo>=3?'⚡ 雷电炮 · 双倍威力':'发射！';
+  sound(s.combo===5?[392,523,659,784,1047]:[440,780]);
+  paintStats();
+}
+function impact(s){
+  const hit=s.shot;
+  hit.done=true;
+  s.foes=s.foes.map(o=>{
+    const damage=hit.super?o.hp:o===s.target?hit.power:Math.floor(hit.power/6);
+    o.hp-=damage;
+    if(o.hp<=0){
+      s.kills++;
+      return enemy(o.lane,.07+.14*Math.random(),(o.type+1+Math.floor(Math.random()*3))%4);
+    }
+    o.z=Math.max(.1,o.z-Math.min(.6,.06*damage));
+    return o;
+  });
+  if(hit.super)s.combo=0;
+  paintStats();
+}
+function battleRead(){
+  const s=battle;
+  s.review=true;
+  reviewSounds();
+}
+function tickBattle(){
+  const s=battle;
+  if(!s||s.paused)return;
+  const now=performance.now(),dt=Math.min(180-s.time,Math.max(0,(now-s.stamp)/1000));
+  s.stamp=now;s.time+=dt;
+  const left=Math.ceil(180-s.time);
+  $('#matchtime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  if(s.shot&&!s.shot.done&&s.time-s.shot.start>=.47)impact(s);
+  if(!left){endBattle(true);return}
+  if(state.round.won){
+    const elapsed=s.time-s.waitStart;
+    if(!s.review&&elapsed>.78)battleRead();
+    if(s.ready<=s.time||elapsed>6+groups.length*.8){
+      s.ready=Infinity;
+      if(state.round.pos+1===state.round.queue.length)newWave();
+      else {state.round.pos++;state.round.won=false;battleQuestion()}
+    }
+  }else{
+    s.left-=dt;
+    for(const o of s.foes)if(o!==s.target)o.z=Math.min(.62,o.z+dt*.014);
+    s.target.z=s.startZ+(.94-s.startZ)*(1-Math.max(0,s.left)/s.limit);
+    if(s.left<=0){
+      s.hurt=s.time;s.hearts=Math.max(0,s.hearts-1);s.left=s.limit;s.startZ=s.target.z=.46;
+      s.assisted=true;needsPractice();guide();sound([230,165]);
+      $('#instruction').textContent=s.hearts?'护盾 −1 · 跟着亮光拼':'拼完一组，恢复爱心！';paintStats();
+    }
+  }
+  $('#rush i').style.transform='scaleX('+Math.max(0,s.left/s.limit)+')';
+  $('#rush').classList.toggle('urgent',s.left<5);
+  $('#seconds').textContent=state.round.won?'命中':Math.ceil(s.left)+' 秒';
+  paintSiege(s);s.raf=requestAnimationFrame(tickBattle);
+}
+function pauseBattle(){
+  if(!battle||battle.paused)return;
+  battle.paused=true;cancelAnimationFrame(battle.raf);
+  openPanel('守岛已暂停','<p>单词和倒计时都已暂停。</p><div class="row">'+btn('retreat','退出本局')+btn('resume','继续守岛','arrow',true)+'</div>','guard-panel');
+}
+function resumeBattle(){
+  close();
+  const s=battle;s.paused=false;s.stamp=performance.now();
+  if(state.round.won&&s.review)battleRead();else if(!state.round.won&&state.opts.auto)say(current());
+  tickBattle();
+}
+function endBattle(finished){
+  const s=battle;
+  cancelAnimationFrame(s.raf);close();
+  if(s.shot&&!s.shot.done)impact(s);
+  state.round=s.home;battle=null;
+  $('#game').classList.remove('fighting');
+  save();render();
+  if(!finished)return;
+  const success=s.hearts&&s.sets;
+  sound(success?[440,554,659,880]:[440,523]);
+  openPanel(shieldIcon+(success?'守岛成功！':'三分钟挑战完成'),
+    '<h3>拼对 '+s.count+' 词　击退 '+s.kills+' 只</h3><div class="boost">最高连击 '+s.best+'　·　完成 '+s.sets+' 组　·　爱心 '+s.hearts+'</div>'+
+    '<p>'+(s.sets&&levels[s.home.level]?'宝箱奖励已放入收藏室。':success?'继续保持！':'下次试试守住爱心，拼完一组词。')+'</p>'+
+    '<div class="row">'+btn('close','回练习')+btn('collection','收藏室')+btn('fight','再来一局','arrow',true)+'</div>','guard-panel');
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseBattle()});
+window.addEventListener('pagehide',pauseBattle);
+popup.addEventListener('cancel',e=>{e.preventDefault();battle?resumeBattle():close()});
 document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-do]');
   if(!el||el.disabled)return;
   const val=el.dataset.val;
+  if(battle&&battle.paused&&el.dataset.do==='close'){resumeBattle();return}
+  if(battle&&state.round.won&&el.dataset.do==='play')return;
   switch(el.dataset.do){
+    case 'guard':briefing();break;
+    case 'fight':beginBattle();break;
+    case 'pause':pauseBattle();break;
+    case 'resume':resumeBattle();break;
+    case 'retreat':endBattle(false);break;
     case 'play':
       if(state.round.won)reviewSounds();else say(current(),el);
       if(el.classList.contains('entity')&&!reduced.matches)el.animate([{translate:'0 0'},{translate:'0 -7%'},{translate:'0 0'}],{duration:320});
